@@ -1,0 +1,58 @@
+* {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #0e100f;
+  font-family:sans-serif;
+  color:#7c7c6f;
+  height: 100vh;
+}
+
+.am-container {
+  width: 100%;
+  background-color: inherit;
+  height: 100vh;
+}
+
+#svg {
+  position: fixed;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  overflow: visible
+}
+
+#star {
+  stroke-width: 20;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+.handle {
+  fill: transparent;
+  stroke-width: 4;
+  stroke: #fff;
+}
+
+.marker {
+  fill: #fec5fb;
+  stroke: #fec5fb;
+  pointer-events: none;
+}
+
+
+
+a:link, a:visited, a:active {
+  color:#7c7c6f;
+  text-decoration:none;
+}
+
+a:hover {
+  color:#00bae2;
+}

@@ -1,0 +1,87 @@
+---
+import Camera from './Camera.astro';
+---
+
+<Camera />
+
+<section class='am-container'>
+  <svg id='svg' viewBox='0 0 400 400'>
+    <defs>
+      <circle class='handle' r='10'></circle>
+      <circle class='marker' r='4'></circle>
+
+      <linearGradient
+        id='grad-1'
+        x1='0'
+        y1='0'
+        x2='400'
+        y2='400'
+        gradientUnits='userSpaceOnUse'
+      >
+        <stop offset='0.2' stop-color='#00bae2'></stop>
+        <stop offset='0.8' stop-color='#fec5fb'></stop>
+      </linearGradient>
+    </defs>
+
+    <polygon
+      id='star'
+      stroke='url(#grad-1)'
+      points='261,220 298,335 200,264 102,335 139,220 42,149 162,148 200,34 238,148 358,149'
+    ></polygon>
+    <g id='marker-layer'></g>
+    <g id='handle-layer'></g>
+  </svg>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { Draggable } from 'gsap/Draggable';
+
+  gsap.registerPlugin(Draggable);
+
+  const star = document.querySelector<SVGPolygonElement>('#star')!;
+  const markerDef = document.querySelector<SVGElement>('defs .marker')!;
+  const handleDef = document.querySelector<SVGElement>('defs .handle')!;
+  const markerLayer = document.querySelector<SVGElement>('#marker-layer')!;
+  const handleLayer = document.querySelector<SVGElement>('#handle-layer')!;
+
+  interface Point {
+    x: number;
+    y: number;
+  }
+
+  const points: Point[] = [];
+  const numPoints = star.points.numberOfItems;
+
+  for (let i = 0; i < numPoints; i++) {
+    const point = star.points.getItem(i);
+    points[i] = { x: point.x, y: point.y };
+    createHandle(point);
+  }
+
+  function createHandle(point: SVGPoint) {
+    const marker = createClone(markerDef, markerLayer, point);
+    const handle = createClone(handleDef, handleLayer, point);
+    const update = function (this: Draggable) {
+      point.x = this.x!;
+      point.y = this.y!;
+    };
+    Draggable.create(handle, {
+      onDrag: update,
+      onThrowUpdate: update,
+      inertia: true,
+      bounds: window,
+      liveSnap: {
+        points,
+        radius: 15
+      }
+    });
+  }
+
+  function createClone(node: SVGElement, parent: SVGElement, point: SVGPoint) {
+    const element = node.cloneNode(true) as SVGElement;
+    parent.appendChild(element);
+    gsap.set(element, { x: point.x, y: point.y });
+    return element;
+  }
+</script>
